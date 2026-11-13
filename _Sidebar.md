@@ -18,6 +18,7 @@
 - [Data structures](https://github.com/Neokil/mindflow/wiki/developer-docs-data-model)
 - [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync)
 - [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development)
+- [Butterfly import](https://github.com/Neokil/mindflow/wiki/developer-docs-butterfly-import)
 - [Dependency updates](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies)
 - [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo)
 - [Wiki publishing](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki)
