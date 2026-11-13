@@ -21,6 +21,7 @@ mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and
 - [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync): coordinates, saves, editor leases, media, and recovery.
 - [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development): local setup, changes, tests, CI, and releases.
 - [Butterfly import](https://github.com/Neokil/mindflow/wiki/developer-docs-butterfly-import): format mapping, limits, and atomic workspace creation.
+- [Branding and colors](https://github.com/Neokil/mindflow/wiki/developer-docs-branding): artwork, palette roles, theme accents, and readability.
 - [Dependency updates](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies): `make upgrade` and review steps.
 - [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo): regenerating the README GIF.
 - [Wiki publishing](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki): keeping this documentation synchronized with GitHub.

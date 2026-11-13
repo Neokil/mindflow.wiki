@@ -19,6 +19,7 @@
 - [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync)
 - [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development)
 - [Butterfly import](https://github.com/Neokil/mindflow/wiki/developer-docs-butterfly-import)
+- [Branding and colors](https://github.com/Neokil/mindflow/wiki/developer-docs-branding)
 - [Dependency updates](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies)
 - [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo)
 - [Wiki publishing](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki)
