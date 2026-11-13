@@ -1,13 +1,27 @@
 # mindflow documentation
 
-Published from [`docs/`](https://github.com/Neokil/mindflow/tree/main/docs). Edit the source files in the main repository; wiki copies are updated automatically.
+mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and conversations. Start with the section that matches what you need.
 
-- [Architecture](https://github.com/Neokil/mindflow/wiki/ARCHITECTURE)
-- [Canvas And Sync](https://github.com/Neokil/mindflow/wiki/CANVAS_AND_SYNC)
-- [Demo](https://github.com/Neokil/mindflow/wiki/DEMO)
-- [Deployment](https://github.com/Neokil/mindflow/wiki/DEPLOYMENT)
-- [Implementation](https://github.com/Neokil/mindflow/wiki/IMPLEMENTATION)
-- [Requirements](https://github.com/Neokil/mindflow/wiki/REQUIREMENTS)
-- [Running](https://github.com/Neokil/mindflow/wiki/RUNNING)
-- [Wiki](https://github.com/Neokil/mindflow/wiki/WIKI)
-- [Upgrading](https://github.com/Neokil/mindflow/wiki/upgrading)
+## Product
+
+- [Product definition](https://github.com/Neokil/mindflow/wiki/product-overview): who mindflow is for and what it does.
+- [Roadmap](https://github.com/Neokil/mindflow/wiki/product-roadmap): planned improvements and deferred features.
+
+## User Docs
+
+- [Installation and setup](https://github.com/Neokil/mindflow/wiki/user-docs-installation): Docker, TrueNAS, HTTPS, email, and initial accounts.
+- [Using mindflow](https://github.com/Neokil/mindflow/wiki/user-docs-using-mindflow): canvas controls, sharing, comments, and editor control.
+- [Operations](https://github.com/Neokil/mindflow/wiki/user-docs-operations): backups, restore, application upgrades, and troubleshooting.
+- [Security](https://github.com/Neokil/mindflow/wiki/SECURITY): deployment boundaries, private data, and vulnerability reporting.
+
+## Developer Docs
+
+- [Project structure](https://github.com/Neokil/mindflow/wiki/developer-docs-architecture): domains, frontend components, and application boundaries.
+- [Data structures](https://github.com/Neokil/mindflow/wiki/developer-docs-data-model): database ownership, tables, and canvas JSON.
+- [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync): coordinates, saves, editor leases, media, and recovery.
+- [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development): local setup, changes, tests, CI, and releases.
+- [Dependency updates](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies): `make upgrade` and review steps.
+- [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo): regenerating the README GIF.
+- [Wiki publishing](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki): keeping this documentation synchronized with GitHub.
+
+The Markdown files in [`docs/`](https://github.com/Neokil/mindflow/tree/main/docs) are the source of truth. The wiki publishes them from `main`; edit the repository files rather than the generated wiki copies.

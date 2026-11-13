@@ -1,11 +1,23 @@
-[Home](https://github.com/Neokil/mindflow/wiki/Home)
+[Documentation home](https://github.com/Neokil/mindflow/wiki/Home)
 
-- [Architecture](https://github.com/Neokil/mindflow/wiki/ARCHITECTURE)
-- [Canvas And Sync](https://github.com/Neokil/mindflow/wiki/CANVAS_AND_SYNC)
-- [Demo](https://github.com/Neokil/mindflow/wiki/DEMO)
-- [Deployment](https://github.com/Neokil/mindflow/wiki/DEPLOYMENT)
-- [Implementation](https://github.com/Neokil/mindflow/wiki/IMPLEMENTATION)
-- [Requirements](https://github.com/Neokil/mindflow/wiki/REQUIREMENTS)
-- [Running](https://github.com/Neokil/mindflow/wiki/RUNNING)
-- [Wiki](https://github.com/Neokil/mindflow/wiki/WIKI)
-- [Upgrading](https://github.com/Neokil/mindflow/wiki/upgrading)
+### Product
+
+- [Definition](https://github.com/Neokil/mindflow/wiki/product-overview)
+- [Roadmap](https://github.com/Neokil/mindflow/wiki/product-roadmap)
+
+### User Docs
+
+- [Installation and setup](https://github.com/Neokil/mindflow/wiki/user-docs-installation)
+- [Using mindflow](https://github.com/Neokil/mindflow/wiki/user-docs-using-mindflow)
+- [Operations](https://github.com/Neokil/mindflow/wiki/user-docs-operations)
+- [Security](https://github.com/Neokil/mindflow/wiki/SECURITY)
+
+### Developer Docs
+
+- [Project structure](https://github.com/Neokil/mindflow/wiki/developer-docs-architecture)
+- [Data structures](https://github.com/Neokil/mindflow/wiki/developer-docs-data-model)
+- [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync)
+- [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development)
+- [Dependency updates](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies)
+- [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo)
+- [Wiki publishing](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki)

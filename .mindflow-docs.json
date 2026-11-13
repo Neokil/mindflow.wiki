@@ -1,14 +1,18 @@
 [
-  "ARCHITECTURE.md",
-  "CANVAS_AND_SYNC.md",
-  "DEMO.md",
-  "DEPLOYMENT.md",
   "Home.md",
-  "IMPLEMENTATION.md",
-  "REQUIREMENTS.md",
-  "RUNNING.md",
-  "WIKI.md",
+  "SECURITY.md",
   "_Sidebar.md",
+  "developer-docs-architecture.md",
+  "developer-docs-canvas-and-sync.md",
+  "developer-docs-data-model.md",
+  "developer-docs-demo.md",
+  "developer-docs-dependencies.md",
+  "developer-docs-development.md",
+  "developer-docs-wiki.md",
   "media/workflow.gif",
-  "upgrading.md"
+  "product-overview.md",
+  "product-roadmap.md",
+  "user-docs-installation.md",
+  "user-docs-operations.md",
+  "user-docs-using-mindflow.md"
 ]
