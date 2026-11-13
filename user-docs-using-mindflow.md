@@ -2,6 +2,10 @@
 
 Sign in to see your own and shared workspaces. Create a workspace, open it, and use the page tabs to organize separate canvases. Workspaces and pages can be renamed, duplicated, or deleted; page tabs can be reordered. Workspace lifecycle and sharing management belong to the owner.
 
+## Passwords
+
+Account passwords must contain 8–128 characters. Setup, invitation acceptance, and password reset offer **Suggest good password**: two or three randomly selected English words with special characters between them, totaling 10–15 characters, generated locally in your browser. The suggested value is shown so you can save it; **Hide password** masks it again. Random word choices add unpredictability while remaining easier to remember than random character strings. Use a unique password for mindflow.
+
 ## Import from Butterfly
 
 On the workspace list, choose **Import workspace**, select a `.bfly` export, enter a workspace name, and choose **Import**. Review the conversion notes, then choose **Open workspace**. The new workspace is private; existing workspaces and the source file are unchanged. A failed import leaves no partial workspace.
@@ -22,7 +26,7 @@ Pages open fitted to their content; your camera position is retained when switch
 | Action | Control |
 | --- | --- |
 | Zoom around the cursor | Scroll. |
-| Pan | Cmd/Ctrl + drag, or hold the middle mouse button and drag. |
+| Pan | Pan tool (H), Cmd/Ctrl + drag, or hold the middle mouse button and drag. |
 | Select enclosed elements | Drag a freehand lasso in Select mode. An element must be fully contained. |
 | Add to selection | Shift + click or lasso. |
 | Create an element | Choose a tool, drag to preview its size, and release. Shift constrains it to 1:1; a click uses its default size. |
@@ -30,10 +34,50 @@ Pages open fitted to their content; your camera position is retained when switch
 | Copy / paste / duplicate | Cmd/Ctrl + C / V / D. |
 | Group / ungroup | Cmd/Ctrl + G / Shift + G. |
 | Delete | Delete/Backspace. Pen strokes are selectable elements; there is no eraser. |
-| Finish editing text | Cmd/Ctrl + Enter. |
+| Finish editing text | Done, or Cmd/Ctrl + Enter. |
 | Cancel | Escape. |
 
 The keyboard button in the editor lists shortcuts. Hovering over movable elements shows a grab cursor; dragging shows a grabbing cursor.
+
+## Lists and highlighting
+
+While editing text, choose **Bulleted list**, **Numbered list**, or **Checklist** in the formatting bar beside Done. Each line is an item; choose **Plain text** to remove list formatting. The same choices are available under **List style** in object properties. Lists support wrapping, text styles, resizing, and up to 1,000 items. In Select mode, click or tap a checklist box to check/uncheck it. Changes autosave and support undo/redo. Editing requires page control and an unlocked element. Checkmarks follow unchanged lines when text is inserted or removed; changing an item's wording clears its checkmark.
+
+Choose **Highlighter (M)** to mark text, images, or other canvas content. It draws a wide translucent stroke in Sprout green by default, with adjustable color and thickness. Multiply blending keeps underlying content visible. Highlights can be selected, resized, rotated, moved, grouped, or deleted like pen strokes, and support mouse, touch, and Pencil input.
+
+## Import PDF
+
+Choose **Import PDF** in the canvas toolbar, select a file, then choose its placement:
+
+| Placement | Result |
+| --- | --- |
+| One mindflow page per PDF page | Creates new tabbed pages with one page image each, in PDF order. Existing pages remain intact. |
+| All pages as images on this canvas | Adds page images in a vertical column on the current canvas as one undoable insertion. |
+| Embedded PDF viewer | Keeps the original PDF as one canvas object with a first-page preview. Double-click it, or choose **Open PDF viewer** in its properties, to browse pages in the in-app read-only viewer. |
+
+Image imports can be annotated with the pen/highlighter. The retained PDF viewer does not support annotations; canvas marks do not become annotations inside PDF pages. PDF imports support up to **50 MiB and 100 pages**. Password-protected documents are rejected; export an unlocked copy first. Rendering is local to the browser, with bounded image resolution (up to 2×, capped at 2,400 pixels on the longest edge), so image imports are not vector copies. Rendering errors are shown before canvas insertion; new-page batches commit atomically. Workspace permissions also protect retained PDFs and their previews.
+
+## More canvas space
+
+Use the small **up arrow at the bottom-right of the title bar** of an open workspace to hide the app header, workspace heading, and page tabs. The canvas expands to fill the available viewport; the **down arrow** restores navigation. Drawing tools remain available, and zoom, selection, undo history, and unsaved work are preserved. Errors, editor-control messages, and application-update notices still appear. This display choice stays in the current tab until reload and also applies when opening another workspace; the workspace list always shows the app header.
+
+Use **Enter fullscreen** beside **Canvas settings** at the top-right of the canvas to hide the browser tabs and address bar and fill the screen with the canvas. The button changes to **Exit fullscreen** with a minimize icon; click it to leave fullscreen. You can also use the browser’s exit gesture or Escape. Your previous collapsed/expanded header preference is restored when fullscreen ends. Collapsing the header and entering fullscreen are independent actions.
+
+Fullscreen works in desktop Chrome and Firefox as well as supported tablet browsers, including Safari on iPadOS 16.4 or later, and depends on browser permission. The fullscreen button is disabled when the browser does not expose the API. Tap it, hover over it, or focus it with the keyboard to see a note about using Chrome or Safari on iPad. If the browser declines a request, the normal canvas layout is preserved. See [WebKit’s fullscreen documentation](https://webkit.org/blog/13966/webkit-features-in-safari-16-4/#fullscreen-api).
+
+**Firefox on iPad:** fullscreen for non-video content is currently blocked by Firefox for iOS ([Mozilla issue #33992](https://github.com/mozilla-mobile/firefox-ios/issues/33992)). Mindflow can hide its own header and tabs, but cannot hide Firefox’s address bar or tabs. Use Safari for browser fullscreen on iPad. Desktop Firefox support does not imply support in the Firefox iPad app.
+
+## Tablets and Pencil
+
+On an iPad, use Safari. Choose a tool, then drag with one finger or Pencil to create a shape, text box, image, or pen stroke. In Select mode, drag a freehand lasso or drag an object to move it. Selection handles resize/rotate objects; use **Selection properties** in the bottom bar to change appearance, edit text, crop, group, duplicate, or delete without a right-click. Double-tap text with a finger to edit it, then choose **Done** to dismiss the editor. In Select mode, double-tap any object with the Pencil tip to open its properties beside the tap, just like a mouse right-click; for text, choose **Edit text** in that panel.
+
+Use **two fingers** to pan and pinch to zoom around their midpoint, with any tool selected. Starting a second touch discards the unfinished single-finger drawing, creation, or transform; lift both fingers before starting another tool gesture. The **Pan** tool also lets one finger pan, including in read-only pages. The drawing surface captures gestures so they do not scroll the page or trigger pull-to-refresh; menus and forms retain normal touch scrolling.
+
+With **Pen** or **Highlighter**, keep the mouse button or Pencil tip down and hold at the end of a stroke for about **0.65 seconds** to straighten it between its start and end. Small hand movements are tolerated. The preview changes while you hold; keep dragging to adjust the endpoint, then release to save the line. Release promptly to keep freehand ink. Dots and strokes ending very close to their start are left unchanged. Straightened strokes retain normal color/thickness, selection, resizing, and undo behavior.
+
+The pen's **Pencil only** option makes one finger pan while Pencil draws. Other touches are ignored while Pencil is in contact with the canvas. Pen color and thickness are adjustable; strokes currently use a constant thickness, without pressure or tilt variation. Interrupted touch/Pencil gestures (such as switching apps, rotating the device, or browser cancellation) are discarded rather than saved as partial elements. Mouse gestures keep their current result when capture is lost or the window changes focus/size; a quick release saves the final pointer position without waiting for the preview to render. Completed work follows normal autosave.
+
+Upload images through **Add images**, then drag on the canvas to place and size them. To cancel pending image/template placement without a keyboard, choose another tool. Tap comment pins to open threads and reply. Drawing controls and transformation handles are enlarged on touch devices, and the tool strip can scroll horizontally when needed.
 
 ## Elements and settings
 
@@ -76,7 +120,7 @@ Use **Add comment** and click a canvas point. Hover or focus the avatar/initials
 
 ## Editor control and recovery
 
-Each page has one writer. A second session sees saved content read-only and can choose **Take control**. The current writer can accept or deny; after ten seconds the request is automatically accepted. The requester can cancel. The workspace owner can choose **Force control** to transfer immediately. Administrators who are not owners have no special control privilege.
+Each page has one writer. A second session sees saved content read-only. The read-only status and **Take control** button appear directly beneath the drawing tools, so they remain visible when the header is collapsed or the canvas is fullscreen. The current writer can accept or deny; after ten seconds the request is automatically accepted. The requester can cancel. The workspace owner can choose **Force control** to transfer immediately. Administrators who are not owners have no special control privilege.
 
 Autosave sends completed edits to the server. Check the save status before leaving. During a connection loss, loaded content can still be edited in memory. If another session takes control, your unsaved changes are kept separately and can be saved as a recovered page. Keep that tab open until recovery is saved. Browser crashes or forced closure can lose drafts; there is no persistent local offline store.
 
