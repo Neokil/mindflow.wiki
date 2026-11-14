@@ -15,8 +15,8 @@ Primary buttons use white on Forest in light mode (7.75:1 contrast) and Forest o
 
 ## Assets
 
-- [`web/public/icon.png`](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/web/public/icon.png) is the application mark, used in headers, authentication screens, and the favicon. Preserve its transparency and proportions; do not stretch or recolor it.
-- [`web/public/banner.png`](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/web/public/banner.png) is the README banner. Display it proportionally and keep its existing background/artwork.
+- [`web/public/icon.png`](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/web/public/icon.png) is the application mark, used in headers, authentication screens, and the favicon. Preserve its transparency and proportions; do not stretch or recolor it.
+- [`web/public/banner.png`](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/web/public/banner.png) is the README banner. Display it proportionally and keep its existing background/artwork.
 - [`docs/media/workflow.gif`](media/workflow.gif) shows the app in dark mode. Regenerate it with `make demo` after branding changes; see [demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo).
 
 The old `logo.png` asset has been replaced by the new icon. The reusable `Brand` component owns the application mark and wordmark; use it instead of adding individual logo references throughout the app.

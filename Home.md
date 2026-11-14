@@ -1,6 +1,6 @@
 # mindflow documentation
 
-> Documentation version: **v1.2.0** · [View source](https://github.com/Neokil/mindflow/tree/733dc9476264ececa6c65784e4ca307c758558af/docs).
+> Documentation version: **v1.2.0** · [View source](https://github.com/Neokil/mindflow/tree/1bc83d44c4b52e4989dd3f731e3a184a244bd236/docs).
 
 mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and conversations. Start with the section that matches what you need.
 
