@@ -1,6 +1,6 @@
 # Recording the README demo
 
-Run `make demo` from the repository root after installing frontend dependencies (`cd web && npm ci`). You need Go, Node.js 22.12+, Python 3.11+, and network access for the first browser/encoder installation.
+Run `make demo` from the repository root after installing frontend dependencies (`cd web && npm ci`). You need Go, Node.js 22.13+, Python 3.11+, and network access for the first browser/encoder installation.
 
 The command builds the frontend and backend, ensures Chromium is installed, and runs `web/scripts/record-demo.mjs`. It creates a temporary SQLite database and binds a development instance only to `127.0.0.1:8089`. That port must be free. The temporary users are `alex@example.com` and `sam@example.com`; the SMTP target is a closed local port, so no real email is sent. The script consumes the invitation from that fixture's email queue and activates the demo collaborator before recording.
 
@@ -16,7 +16,6 @@ Outputs:
 - `.cache/demo/video/`: raw WebM recordings for local review; not committed.
 
 Temporary database and PNG-frame directories are removed when the script exits. It does not connect to an existing instance or publish anything. Do not replace its local origin with a production URL. Review the GIF after recording, and commit it alongside UI changes when appropriate. The recording is deliberately manual and not part of CI.
-
 
 ## Recording a social announcement reel
 
@@ -35,3 +34,7 @@ Outputs stay out of Git under `.cache/reel/export/`:
 Edit `web/scripts/record-reel.mjs` for the app workflow and `scripts/render-reel.py` for copy, timing, colors, and composition. Raw captures and their timing manifest remain under `.cache/reel/`; rerender without recording by running `.cache/reel-venv/bin/python scripts/render-reel.py`. The renderer uses macOS system fonts or DejaVu Sans on Linux; `--font` and `--bold-font` accept alternative font paths. Pillow and the bundled FFmpeg encoder are pinned in `scripts/reel-requirements.txt` and updated by `make upgrade`.
 
 Review the storyboard and watch the MP4 before posting. Physical iPad footage is not claimed: these are recordings of the actual web app in desktop Chromium. The reel makes no claim of public registration; access is offered by contacting the author.
+
+## Refreshing the illustrated user guide
+
+Run `make guide-images` after installing Playwright Chromium. It uses the same isolated local fixture and creates `docs/media/guide-{canvas,workspaces,sharing,comments}.png` without encoding a GIF. Captions and the demonstration pointer are hidden. Review all four images before committing; no screenshots are taken from a real account. This command is manual and is not run by CI.

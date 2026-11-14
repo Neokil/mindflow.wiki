@@ -1,5 +1,7 @@
 # mindflow documentation
 
+> Documentation version: **v1.2.0** · [View source](https://github.com/Neokil/mindflow/tree/733dc9476264ececa6c65784e4ca307c758558af/docs).
+
 mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and conversations. Start with the section that matches what you need.
 
 ## Product
@@ -27,4 +29,4 @@ mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and
 - [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo): regenerating the README GIF.
 - [Wiki publishing](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki): keeping this documentation synchronized with GitHub.
 
-The Markdown files in [`docs/`](https://github.com/Neokil/mindflow/tree/main/docs) are the source of truth. The wiki publishes them from `main`; edit the repository files rather than the generated wiki copies.
+The Markdown files in [`docs/`](https://github.com/Neokil/mindflow/tree/main/docs) are the source of truth. The wiki publishes them with each release or through a manual workflow run; edit the repository files rather than the generated wiki copies.

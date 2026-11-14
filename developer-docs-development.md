@@ -1,6 +1,6 @@
 # Development workflow
 
-Use Go matching [go.mod](https://github.com/Neokil/mindflow/blob/main/go.mod), Node.js 22.12+ with npm, and Python 3 for repository scripts. Tool/dependency versions are pinned in the manifests, Makefile, and container build rather than repeated here.
+Use Go matching [go.mod](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/go.mod), Node.js 22.13+ with npm, and Python 3 for repository scripts. Tool/dependency versions are pinned in the manifests, Makefile, and container build rather than repeated here.
 
 ## Local setup
 
@@ -33,12 +33,12 @@ Commit migrations, SQL, sqlc bindings, and the generated migration catalog toget
 
 ## Verification
 
-| Command | Coverage |
-| --- | --- |
-| `make lint` | Go linters/formatting, migration/sqlc freshness, ESLint/hooks, Prettier, workflow validation, and Python syntax. |
-| `make test` | Frontend build, Go race tests with real temporary SQLite databases, frontend unit tests, and script tests. |
-| `make audit` | Go module integrity, reachable known Go vulnerabilities, and npm advisories. |
-| `make test-e2e` | Desktop Chrome/Firefox, insecure HTTP, and iPad WebKit/tablet Chromium interaction workflows. |
+| Command                 | Coverage                                                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `make lint`             | Go linters/formatting, migration/sqlc freshness, ESLint/hooks, Prettier, workflow validation, and Python syntax.  |
+| `make test`             | Frontend build, Go race tests with real temporary SQLite databases, frontend unit tests, and script tests.        |
+| `make audit`            | Go module integrity, reachable known Go vulnerabilities, and npm advisories.                                      |
+| `make test-e2e`         | Desktop Chrome/Firefox, insecure HTTP, and iPad WebKit/tablet Chromium interaction workflows.                     |
 | `make verify-container` | Scratch runtime, migrations, HTTPS cookies/SSE, TLS mail, persistence, restore, and non-root/read-only operation. |
 
 The Playwright `firefox` project tests desktop Firefox. The `ipad-webkit` project emulates an iPad in Playwright WebKit; it does not run the Firefox iPad app or reproduce that app’s browser-level restrictions. Fullscreen tests cover native desktop Chrome/Firefox and simulated permission/failure cases. Physical-device checks are required for browser-specific iPad behavior. Firefox for iOS currently restricts fullscreen for non-video content; track [Mozilla issue #33992](https://github.com/mozilla-mobile/firefox-ios/issues/33992).
@@ -49,10 +49,23 @@ Each browser project runs two shards, each with a fresh disposable backend, to a
 
 Tablet tests cover drag creation, pen strokes, concurrent fingers, two-finger navigation, cancellation, moving/resizing, text entry, image placement, properties, and comments. Chromium uses trusted CDP touch/pen input. Playwright WebKit has no multi-touch/Pencil injection API: those tests dispatch Pointer Events plus legacy touch events for Konva, with real browser taps on controls. These tests validate application behavior and WebKit rendering, but do not replace testing Safari and an actual Apple Pencil on an iPad. Check browser chrome/pull-to-refresh, software keyboard behavior, orientation changes, and palm contact on hardware before a tablet release.
 
-`make tools` installs pinned tools under `.cache/tools`. Go lint enables all linters except the explicit exclusions in [.golangci.yml](https://github.com/Neokil/mindflow/blob/main/.golangci.yml). Narrow suppressions need a specific reason; generated bindings should be regenerated rather than hand-edited. Architecture tests enforce domain storage and SQL ownership boundaries.
+`make tools` installs pinned tools under `.cache/tools`. Go lint enables all linters except the explicit exclusions in [.golangci.yml](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/.golangci.yml). Narrow suppressions need a specific reason; generated bindings should be regenerated rather than hand-edited. Architecture tests enforce domain storage and SQL ownership boundaries.
 
 ## CI and releases
 
-[CI](https://github.com/Neokil/mindflow/blob/main/.github/workflows/ci.yml) runs quality, browser, and container jobs on changes and weekly. Actions are pinned to commit SHAs, and failed browser cases upload artifacts. After successful checks, pushes to `main` publish `neokil/mindflow:edge` plus a commit tag; semantic version tags publish versioned images. Images target Linux amd64/arm64 and include provenance/SBOM attestations. The publishing job uses `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`; pull requests do not publish.
+[CI](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/.github/workflows/ci.yml) is a short entry point for pushes to `main`, pull requests, manual runs, and calls from the release workflow. It calls three focused reusable workflows:
 
-The [wiki workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki) publishes docs on `main`. [Dependency maintenance](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies) describes `make upgrade`. [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo) describes the manual README GIF workflow; it is not a CI job. Keep [user operations](https://github.com/Neokil/mindflow/wiki/user-docs-operations) current when deployment or storage behavior changes.
+| Workflow                                           | Responsibility                                                                                      |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Quality](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/.github/workflows/quality.yml)     | Lint, unit/integration tests, generated-code checks, and dependency audits.                         |
+| [Browsers](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/.github/workflows/browsers.yml)   | Chrome, Firefox, HTTP, iPad WebKit, and tablet Chromium acceptance tests; upload failure artifacts. |
+| [Container](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/.github/workflows/container.yml) | Production image, TLS, and restore verification.                                                    |
+| [Release](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/.github/workflows/release.yml)     | Reuse all CI checks for the release commit, then publish its Docker image and wiki.                 |
+
+Docker publishing runs only on GitHub's [`release: published`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) event. Push the release commit and a canonical version tag such as `v1.2.0`, then publish a GitHub release for that tag. Draft releases, release-note edits, branch pushes, and tag pushes do not publish images. The release workflow checks the tagged commit before publishing; checks receive no Docker Hub secrets. A failed publication can be retried through the workflow run.
+
+Stable releases publish `neokil/mindflow:1.2.0` and update `latest`. Prereleases publish their version without moving `latest`; releases marked as prereleases on GitHub also leave `latest` unchanged. Main-branch CI describes the latest unreleased build, and the existing README badge continues to track that entry point. Actions remain pinned to commit SHAs. Images target Linux amd64/arm64 and include provenance/SBOM attestations. The release workflow uses `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` only in the publishing job.
+
+The Docker build injects `MINDFLOW_RELEASE` into the Go binary independently of the build fingerprint used for reload notices. Local builds show `unreleased`.
+
+The callable [wiki workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki) publishes the release commit’s docs after image publication, or the selected revision when run manually. [Dependency maintenance](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies) describes `make upgrade`. [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo) describes the manual README GIF workflow; it is not a CI job. Keep [user operations](https://github.com/Neokil/mindflow/wiki/user-docs-operations) current when deployment or storage behavior changes.

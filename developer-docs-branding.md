@@ -15,8 +15,8 @@ Primary buttons use white on Forest in light mode (7.75:1 contrast) and Forest o
 
 ## Assets
 
-- [`web/public/icon.png`](https://github.com/Neokil/mindflow/blob/main/web/public/icon.png) is the application mark, used in headers, authentication screens, and the favicon. Preserve its transparency and proportions; do not stretch or recolor it.
-- [`web/public/banner.png`](https://github.com/Neokil/mindflow/blob/main/web/public/banner.png) is the README banner. Display it proportionally and keep its existing background/artwork.
+- [`web/public/icon.png`](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/web/public/icon.png) is the application mark, used in headers, authentication screens, and the favicon. Preserve its transparency and proportions; do not stretch or recolor it.
+- [`web/public/banner.png`](https://github.com/Neokil/mindflow/blob/733dc9476264ececa6c65784e4ca307c758558af/web/public/banner.png) is the README banner. Display it proportionally and keep its existing background/artwork.
 - [`docs/media/workflow.gif`](media/workflow.gif) shows the app in dark mode. Regenerate it with `make demo` after branding changes; see [demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo).
 
 The old `logo.png` asset has been replaced by the new icon. The reusable `Brand` component owns the application mark and wordmark; use it instead of adding individual logo references throughout the app.
@@ -34,6 +34,5 @@ New shapes default to Forest (`#1B5E3B`) fills and Gold (`#D9A441`) borders; new
 HTML emails use Forest for their heading, action button, and fallback link, with white button text. They retain escaped content, clickable links, and a plain-text alternative. Remote logo images are not required to read credential emails.
 
 Validate branding in light and dark system appearance. The appearance browser test checks the loaded icon, favicon, button contrast pairings, and live theme switching in Chrome and Firefox. Review the README banner and refreshed demo GIF visually.
-
 
 Email branding embeds `internal/email/assets/icon.png` as a CID attachment beside the mindflow name and GitHub link. Keep that PNG synchronized with `web/public/icon.png` when changing the icon. Invitation mail has one headline, a **Join mindflow** button, a raw-link fallback, and the “Your place for thoughts.” footer.
