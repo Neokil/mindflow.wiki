@@ -13,7 +13,7 @@ Sign in to see your own and shared workspaces. Create a workspace, open it, and 
 
 ## Workspace previews
 
-Workspace cards show a small preview of the first page in tab order, fitted to its saved content. Multipage workspaces show stacked sheets and a page-count badge. Saving changes to the first page, changing page order, or deleting the first page refreshes the preview. Blank pages and workspaces with no pages have explicit labels. Previews follow the canvas background and your light/dark appearance, and load as cards come into view. Viewing a preview does not acquire editor control.
+Workspace cards show a small preview of the first page in tab order, fitted to its saved content. Multipage workspaces show stacked sheets and a page-count badge. Saving changes to the first page, changing page order, or deleting the first page refreshes the preview. Blank pages and workspaces with no pages have explicit labels. Previews follow the canvas background and your light/dark appearance, and load as cards come into view. Viewing a preview does not acquire editor control. Thumbnails are stored on the server after saves/imports; the overview only loads those small images. An existing workspace may show a placeholder until you open it once after upgrading.
 
 ![Workspace overview with a preview of its first page](media/guide-workspaces.png)
 
@@ -26,6 +26,7 @@ Account passwords must contain 8–128 characters. Setup, invitation acceptance,
 Choose **Export workspace** beside the save status, **Export** in a workspace card's menu, or **Export page** in a page tab's menu. Choose the whole workspace or tick individual pages, then choose a format:
 
 - **mindflow (.mindflow)** keeps elements editable and includes original media. Optionally include reusable templates. Use this format to move work between mindflow instances or share a copy with another person.
+- **Butterfly (.bfly)** exports a version-13 notebook with editable images, shapes, text, and strokes. Stars become closed pen paths; lists become plain text. Crops are baked into the exported images and embedded PDFs become their first-page preview. Text wrapping, pressure ink, and highlight blending can differ. Group locks, element links, and templates are omitted. Review the conversion notes after exporting.
 - **PDF** creates one PDF page per selected canvas page, in tab order.
 - **PNG images** creates one image per canvas page. A single page downloads as PNG; multiple pages download together in a ZIP.
 
@@ -33,9 +34,15 @@ Visual exports fit all elements with a small margin, including rotated objects a
 
 Current-tab changes must save before export; reconnect or recover unsaved work first. Keep the tab open while rendering. Exporting does not require editor control, and all workspace members can export saved content. Anyone receiving a downloaded file can read it independently of workspace permissions.
 
+## Export a screenshot area
+
+Choose **Export screenshot** beside Canvas settings, then drag over the canvas to choose a rectangular region. Choose **Download PNG** or **Copy to clipboard**. The output includes canvas elements, background, and grid inside that region; toolbars, selections, comment pins, and other interface overlays are omitted. It uses the current zoom and display density, capped at a 4,096-pixel longest edge. Save or recover pending changes before exporting. Readers can export saved content too.
+
+Clipboard images require HTTPS (or localhost) and browser support/permission. If copying is unavailable or denied, download the PNG instead. Cancel or Escape leaves the document and selection unchanged. On a tablet, drag with one finger or Pencil to choose the region.
+
 ## Import mindflow files
 
-On the workspace list, choose **Import workspace**, select a `.mindflow` file, name the workspace and choose **Import**. Both whole-workspace and selected-page files create a new private workspace. To add their pages to an existing workspace instead, open it and choose **Import pages** beside the save status. Appending requires owner or full access; existing pages are retained, and new pages are added at the end.
+On the workspace list, choose **Import workspace**, select a `.mindflow` file, name the workspace and choose **Import**. You can also select multiple supported files for bulk migration. Both whole-workspace and selected-page files create a new private workspace. To add their pages to an existing workspace instead, open it and choose **Import pages** beside the save status. Appending requires owner or full access; existing pages are retained, and new pages are added at the end.
 
 Imported elements are independent editable copies. Groups, locks, settings, original media and included templates are preserved. Template name collisions are renamed and reported. A failed import leaves no partial changes. File limits are 64 MiB compressed, 128 MiB expanded, 100 pages, 100 templates and 1,000 media assets per transfer. If an export is too large, choose fewer pages. See the [native format reference](https://github.com/Neokil/mindflow/wiki/developer-docs-native-transfer) for full limits.
 
@@ -234,3 +241,15 @@ A badge beside the administration button and on **Feedback & bugs** counts unrea
 ## Keep your account active
 
 Using mindflow while signed in counts as activity. Non-administrator accounts inactive for more than **90 days** receive a request to sign in within **30 days**. A final reminder gives at least **7 days** before permanent deletion. Both reminders must be successfully sent; delayed email delivery extends the grace period. Sign in or use the app to cancel the pending deletion. Administrators are exempt. Permanently deleting an account also deletes its owned workspaces, including content in Trash.
+
+## Bulk migration
+
+Choose **Import workspace** from the overview and select up to 20 files totaling at most 512 MiB. Files are processed sequentially; each successful file creates its own private workspace named after the file. A failed file shows its error and does not roll back other imports. **Import remaining files** retries only failed or unprocessed files. **Stop after current file** leaves completed work intact and stops before the next file. Keep the tab open until the current import finishes.
+
+Native mindflow and Butterfly files follow their normal conversion limits. PDF files support up to 50 MiB and 100 pages each and become one image-backed canvas page per PDF page. The converted transfer must fit within 64 MiB; split large PDFs when necessary. Imported PDF pages can be annotated with new ink and elements, but their original content is not individually editable. **Import pages** inside a workspace accepts multiple mindflow and PDF files and appends their pages in selected-file order.
+
+## Interoperability and migration
+
+Use the [import/export guide](https://github.com/Neokil/mindflow/wiki/user-docs-interoperability) for bulk migration, Goodnotes native files, Butterfly export, PDF workflows, and selected-region PNG/clipboard screenshots. Conversion notes explain which objects stay editable and which require image fallbacks.
+
+Use a page tab menu → **Optimise images** to create smaller versions for its saved layout while keeping originals. File imports also offer this step. See [migration and formats](https://github.com/Neokil/mindflow/wiki/user-docs-interoperability#optimise-images-after-migration) for details.

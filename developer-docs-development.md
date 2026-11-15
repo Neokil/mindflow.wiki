@@ -1,6 +1,6 @@
 # Development workflow
 
-Use Go matching [go.mod](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/go.mod), Node.js 22.13+ with npm, and Python 3 for repository scripts. Tool/dependency versions are pinned in the manifests, Makefile, and container build rather than repeated here.
+Use Go matching [go.mod](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/go.mod), Node.js 22.13+ with npm, and Python 3 for repository scripts. Tool/dependency versions are pinned in the manifests, Makefile, and container build rather than repeated here.
 
 ## Local setup
 
@@ -45,22 +45,22 @@ The Playwright `firefox` project tests desktop Firefox. The `ipad-webkit` projec
 
 Install browsers once with `cd web && npx playwright install chromium firefox webkit`. Browser fixtures bind to `127.0.0.1:8087` and use disposable accounts/data and a non-delivering SMTP target. Container checks require Docker, Python 3, and OpenSSL. No production token lookup endpoint exists; invitation tests read only their disposable email queue. Failure artifacts remain under ignored cache/test-result directories.
 
-Each browser project runs two shards, each with a fresh disposable backend, to avoid consuming production authentication rate limits with unrelated test sign-ins. Set `E2E_SHARDS=1` for a small targeted run. Run a subset with `make test-e2e E2E_PROJECTS=ipad-webkit` (or a space-separated list). CI runs the projects as independent matrix jobs.
+Each browser project runs three shards, each with a fresh disposable backend, to avoid consuming production authentication rate limits with unrelated test sign-ins. Set `E2E_SHARDS=1` for a small targeted run. Run a subset with `make test-e2e E2E_PROJECTS=ipad-webkit` (or a space-separated list). CI runs the projects as independent matrix jobs.
 
 Tablet tests cover drag creation, pen strokes, concurrent fingers, two-finger navigation, cancellation, moving/resizing, text entry, image placement, properties, and comments. Chromium uses trusted CDP touch/pen input. Playwright WebKit has no multi-touch/Pencil injection API: those tests dispatch Pointer Events plus legacy touch events for Konva, with real browser taps on controls. These tests validate application behavior and WebKit rendering, but do not replace testing Safari and an actual Apple Pencil on an iPad. Check browser chrome/pull-to-refresh, software keyboard behavior, orientation changes, and palm contact on hardware before a tablet release.
 
-`make tools` installs pinned tools under `.cache/tools`. Go lint enables all linters except the explicit exclusions in [.golangci.yml](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/.golangci.yml). Narrow suppressions need a specific reason; generated bindings should be regenerated rather than hand-edited. Architecture tests enforce domain storage and SQL ownership boundaries.
+`make tools` installs pinned tools under `.cache/tools`. Go lint enables all linters except the explicit exclusions in [.golangci.yml](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.golangci.yml). Narrow suppressions need a specific reason; generated bindings should be regenerated rather than hand-edited. Architecture tests enforce domain storage and SQL ownership boundaries.
 
 ## CI and releases
 
-[CI](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/.github/workflows/ci.yml) is a short entry point for pushes to `main`, pull requests, manual runs, and calls from the release workflow. It calls three focused reusable workflows:
+[CI](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/ci.yml) is a short entry point for pushes to `main`, pull requests, manual runs, and calls from the release workflow. It calls three focused reusable workflows:
 
 | Workflow                                           | Responsibility                                                                                      |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Quality](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/.github/workflows/quality.yml)     | Lint, unit/integration tests, generated-code checks, and dependency audits.                         |
-| [Browsers](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/.github/workflows/browsers.yml)   | Chrome, Firefox, HTTP, iPad WebKit, and tablet Chromium acceptance tests; upload failure artifacts. |
-| [Container](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/.github/workflows/container.yml) | Production image, TLS, and restore verification.                                                    |
-| [Release](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/.github/workflows/release.yml)     | Reuse all CI checks for the release commit, then publish its Docker image and wiki.                 |
+| [Quality](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/quality.yml)     | Lint, unit/integration tests, generated-code checks, and dependency audits.                         |
+| [Browsers](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/browsers.yml)   | Chrome, Firefox, HTTP, iPad WebKit, and tablet Chromium acceptance tests; upload failure artifacts. |
+| [Container](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/container.yml) | Production image, TLS, and restore verification.                                                    |
+| [Release](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/release.yml)     | Reuse all CI checks for the release commit, then publish its Docker image and wiki.                 |
 
 Docker publishing runs only on GitHub's [`release: published`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) event. Push the release commit and a canonical version tag such as `v1.2.0`, then publish a GitHub release for that tag. Draft releases, release-note edits, branch pushes, and tag pushes do not publish images. The release workflow checks the tagged commit before publishing; checks receive no Docker Hub secrets. A failed publication can be retried through the workflow run.
 
@@ -69,3 +69,5 @@ Stable releases publish `neokil/mindflow:1.2.0` and update `latest`. Prereleases
 The Docker build injects `MINDFLOW_RELEASE` into the Go binary independently of the build fingerprint used for reload notices. Local builds show `unreleased`.
 
 The callable [wiki workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-wiki) publishes the release commit’s docs after image publication, or the selected revision when run manually. [Dependency maintenance](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies) describes `make upgrade`. [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo) describes the manual README GIF workflow; it is not a CI job. Keep [user operations](https://github.com/Neokil/mindflow/wiki/user-docs-operations) current when deployment or storage behavior changes.
+
+Native format conversion/build details and test boundaries are documented in [interoperability](https://github.com/Neokil/mindflow/wiki/developer-docs-interoperability).

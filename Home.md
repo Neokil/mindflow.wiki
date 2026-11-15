@@ -1,6 +1,6 @@
 # mindflow documentation
 
-> Documentation version: **v1.2.0** · [View source](https://github.com/Neokil/mindflow/tree/1bc83d44c4b52e4989dd3f731e3a184a244bd236/docs).
+> Documentation version: **v1.3.4** · [View source](https://github.com/Neokil/mindflow/tree/6153a27548d97e12d7c5821ffa1a6463678a08c4/docs).
 
 mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and conversations. Start with the section that matches what you need.
 
@@ -13,6 +13,8 @@ mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and
 
 - [Installation and setup](https://github.com/Neokil/mindflow/wiki/user-docs-installation): Docker, TrueNAS, HTTPS, email, and initial accounts.
 - [Using mindflow](https://github.com/Neokil/mindflow/wiki/user-docs-using-mindflow): canvas controls, sharing, comments, and editor control.
+- [Import, export, and migration](https://github.com/Neokil/mindflow/wiki/user-docs-interoperability)
+- [Interoperability test checklist](https://github.com/Neokil/mindflow/wiki/user-docs-interoperability-testing)
 - [Operations](https://github.com/Neokil/mindflow/wiki/user-docs-operations): backups, restore, application upgrades, and troubleshooting.
 - [Security](https://github.com/Neokil/mindflow/wiki/SECURITY): deployment boundaries, private data, and vulnerability reporting.
 
@@ -22,8 +24,9 @@ mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and
 - [Data structures](https://github.com/Neokil/mindflow/wiki/developer-docs-data-model): database ownership, tables, and canvas JSON.
 - [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync): coordinates, saves, editor leases, media, and recovery.
 - [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development): local setup, changes, tests, CI, and releases.
+- [Interoperability implementation](https://github.com/Neokil/mindflow/wiki/developer-docs-interoperability)
 - [Native import and export](https://github.com/Neokil/mindflow/wiki/developer-docs-native-transfer): portable files, permissions, rendering, and limits.
-- [Butterfly import](https://github.com/Neokil/mindflow/wiki/developer-docs-butterfly-import): format mapping, limits, and atomic workspace creation.
+- [Butterfly import and export](https://github.com/Neokil/mindflow/wiki/developer-docs-butterfly-import): format mapping, limits, and atomic workspace creation.
 - [Branding and colors](https://github.com/Neokil/mindflow/wiki/developer-docs-branding): artwork, palette roles, theme accents, and readability.
 - [Dependency updates](https://github.com/Neokil/mindflow/wiki/developer-docs-dependencies): `make upgrade` and review steps.
 - [Demo recording](https://github.com/Neokil/mindflow/wiki/developer-docs-demo): regenerating the README GIF.

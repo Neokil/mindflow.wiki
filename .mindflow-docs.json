@@ -10,8 +10,10 @@
   "developer-docs-demo.md",
   "developer-docs-dependencies.md",
   "developer-docs-development.md",
+  "developer-docs-interoperability.md",
   "developer-docs-native-transfer.md",
   "developer-docs-wiki.md",
+  "examples/mindflow-compatibility.goodnotes",
   "media/guide-canvas.png",
   "media/guide-comments.png",
   "media/guide-sharing.png",
@@ -20,6 +22,8 @@
   "product-overview.md",
   "product-roadmap.md",
   "user-docs-installation.md",
+  "user-docs-interoperability-testing.md",
+  "user-docs-interoperability.md",
   "user-docs-operations.md",
   "user-docs-using-mindflow.md"
 ]

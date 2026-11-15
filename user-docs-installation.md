@@ -4,7 +4,7 @@ Run one mindflow instance per database. The application serves HTTP on port 8080
 
 ## Docker Compose
 
-Use the Compose example in the [README](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/README.md#installation) for a prebuilt image. From a source checkout you can build and start the supplied deployment:
+Use the Compose example in the [README](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/README.md#installation) for a prebuilt image. From a source checkout you can build and start the supplied deployment:
 
 ```sh
 docker compose -f deploy/compose.yaml up --build -d
@@ -30,7 +30,7 @@ The public application URL comes from setup. Forwarded headers are not trusted f
 ## TrueNAS Apps
 
 1. Create a local dataset, such as `/mnt/Pool1/Apps/Mindflow`, and grant UID/GID `568:568` read/write and traversal permissions. Do not host the SQLite database on SMB/NFS.
-2. Edit [the TrueNAS YAML](https://github.com/Neokil/mindflow/blob/1bc83d44c4b52e4989dd3f731e3a184a244bd236/deploy/truenas.yaml), choosing an image tag, dataset path, and host port.
+2. Edit [the TrueNAS YAML](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/deploy/truenas.yaml), choosing an image tag, dataset path, and host port.
 3. In **Apps → Discover Apps → three-dot menu → Custom App → Install via YAML**, paste the edited configuration.
 4. Watch the `migrate` service: it must finish with exit code 0 before `mindflow` starts. A completed migration container is expected to remain stopped. Read the `mindflow` log for the first-run setup credential, route your HTTPS hostname, and complete setup.
 5. Verify login, email, saving across restart, and dataset snapshot/restore on your installation.
