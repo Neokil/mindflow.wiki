@@ -17,6 +17,7 @@
 ### Developer Docs
 
 - [Project structure](https://github.com/Neokil/mindflow/wiki/developer-docs-architecture)
+- [New project standard](https://github.com/Neokil/mindflow/wiki/developer-docs-project-standard)
 - [Data structures](https://github.com/Neokil/mindflow/wiki/developer-docs-data-model)
 - [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync)
 - [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development)

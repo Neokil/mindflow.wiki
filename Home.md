@@ -1,6 +1,6 @@
 # mindflow documentation
 
-> Documentation version: **v1.3.4** · [View source](https://github.com/Neokil/mindflow/tree/6153a27548d97e12d7c5821ffa1a6463678a08c4/docs).
+> Documentation version: **v1.4.0** · [View source](https://github.com/Neokil/mindflow/tree/1b89c6c553c185130c9d86984aefe28c4d1a874f/docs).
 
 mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and conversations. Start with the section that matches what you need.
 
@@ -21,6 +21,7 @@ mindflow is a self-hosted infinite canvas for images, shapes, text, drawing, and
 ## Developer Docs
 
 - [Project structure](https://github.com/Neokil/mindflow/wiki/developer-docs-architecture): domains, frontend components, and application boundaries.
+- [New project standard](https://github.com/Neokil/mindflow/wiki/developer-docs-project-standard): reusable engineering baseline and agent handoff checklist.
 - [Data structures](https://github.com/Neokil/mindflow/wiki/developer-docs-data-model): database ownership, tables, and canvas JSON.
 - [Canvas and synchronization](https://github.com/Neokil/mindflow/wiki/developer-docs-canvas-and-sync): coordinates, saves, editor leases, media, and recovery.
 - [Development workflow](https://github.com/Neokil/mindflow/wiki/developer-docs-development): local setup, changes, tests, CI, and releases.

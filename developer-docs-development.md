@@ -1,6 +1,6 @@
 # Development workflow
 
-Use Go matching [go.mod](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/go.mod), Node.js 22.13+ with npm, and Python 3 for repository scripts. Tool/dependency versions are pinned in the manifests, Makefile, and container build rather than repeated here.
+Use Go matching [go.mod](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/go.mod), Node.js 22.13+ with npm, and Python 3 for repository scripts. Tool/dependency versions are pinned in the manifests, Makefile, and container build rather than repeated here.
 
 ## Local setup
 
@@ -49,18 +49,18 @@ Each browser project runs three shards, each with a fresh disposable backend, to
 
 Tablet tests cover drag creation, pen strokes, concurrent fingers, two-finger navigation, cancellation, moving/resizing, text entry, image placement, properties, and comments. Chromium uses trusted CDP touch/pen input. Playwright WebKit has no multi-touch/Pencil injection API: those tests dispatch Pointer Events plus legacy touch events for Konva, with real browser taps on controls. These tests validate application behavior and WebKit rendering, but do not replace testing Safari and an actual Apple Pencil on an iPad. Check browser chrome/pull-to-refresh, software keyboard behavior, orientation changes, and palm contact on hardware before a tablet release.
 
-`make tools` installs pinned tools under `.cache/tools`. Go lint enables all linters except the explicit exclusions in [.golangci.yml](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.golangci.yml). Narrow suppressions need a specific reason; generated bindings should be regenerated rather than hand-edited. Architecture tests enforce domain storage and SQL ownership boundaries.
+`make tools` installs pinned tools under `.cache/tools`. Go lint enables all linters except the explicit exclusions in [.golangci.yml](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/.golangci.yml). Narrow suppressions need a specific reason; generated bindings should be regenerated rather than hand-edited. Architecture tests enforce domain storage and SQL ownership boundaries.
 
 ## CI and releases
 
-[CI](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/ci.yml) is a short entry point for pushes to `main`, pull requests, manual runs, and calls from the release workflow. It calls three focused reusable workflows:
+[CI](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/.github/workflows/ci.yml) is a short entry point for pushes to `main`, pull requests, manual runs, and calls from the release workflow. It calls three focused reusable workflows:
 
 | Workflow                                           | Responsibility                                                                                      |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Quality](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/quality.yml)     | Lint, unit/integration tests, generated-code checks, and dependency audits.                         |
-| [Browsers](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/browsers.yml)   | Chrome, Firefox, HTTP, iPad WebKit, and tablet Chromium acceptance tests; upload failure artifacts. |
-| [Container](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/container.yml) | Production image, TLS, and restore verification.                                                    |
-| [Release](https://github.com/Neokil/mindflow/blob/6153a27548d97e12d7c5821ffa1a6463678a08c4/.github/workflows/release.yml)     | Reuse all CI checks for the release commit, then publish its Docker image and wiki.                 |
+| [Quality](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/.github/workflows/quality.yml)     | Lint, unit/integration tests, generated-code checks, and dependency audits.                         |
+| [Browsers](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/.github/workflows/browsers.yml)   | Chrome, Firefox, HTTP, iPad WebKit, and tablet Chromium acceptance tests; upload failure artifacts. |
+| [Container](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/.github/workflows/container.yml) | Production image, TLS, and restore verification.                                                    |
+| [Release](https://github.com/Neokil/mindflow/blob/1b89c6c553c185130c9d86984aefe28c4d1a874f/.github/workflows/release.yml)     | Reuse all CI checks for the release commit, then publish its Docker image and wiki.                 |
 
 Docker publishing runs only on GitHub's [`release: published`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) event. Push the release commit and a canonical version tag such as `v1.2.0`, then publish a GitHub release for that tag. Draft releases, release-note edits, branch pushes, and tag pushes do not publish images. The release workflow checks the tagged commit before publishing; checks receive no Docker Hub secrets. A failed publication can be retried through the workflow run.
 
